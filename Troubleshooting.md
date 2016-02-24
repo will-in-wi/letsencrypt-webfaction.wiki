@@ -1,0 +1,11 @@
+If you run into an error, check the following list of errors and remedies first:
+
+## `Failed to verify statuses in 10 seconds.`
+
+This probably means that Let's Encrypt cannot get to the validation file. The client is creating a folder called .well-known in the public directory with a series of subdirectories and a file. The file should be accessible on each domain you are trying to create (redirects appear to be allowed). For example, if the file on disk is `/home/myuser/webapps/myapp/htdocs/.well-known/1234/1234`, and the domain you are verifying is `test.example.com`, then `http://test.example.com/.well-known/1234/1234` should be accessible from the internet.
+
+## `SSL_connect returned=1 errno=0 state=error: certificate verify failed (Faraday::SSLError)`
+
+This probably means that for some reason Ruby is using an odd certificate authority file. You can usually override this by running `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt letsencrypt_webfaction [remainder of arguments]`.
+
+The underlying reason for this is unknown.
