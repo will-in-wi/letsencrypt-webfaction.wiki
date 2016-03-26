@@ -6,7 +6,7 @@ Notes for specific setups:
 
 * [[HTML5 Bootstrap]]
 * [[Ruby on Rails]]
-* [[Django]]
+* [[Django]] (Alpha quality, please contribute if you know Django)
 
 Desired instructions (if you can contribute, please do!):
 
