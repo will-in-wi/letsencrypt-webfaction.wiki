@@ -9,6 +9,6 @@ In your HTML5 Bootstrap `.htaccess` file, you may have a directive like the foll
         RewriteRule "(^|/)\." - [F]
     <IfModule>
 
-This blocks all folder which start with a dot from being accessed. This breaks the verification as it creates a folder beginning with a dot. You will want to either make the rule more specific or comment it out entirely.
+This blocks all folder which start with a dot from being accessed. This breaks the verification as it creates a folder beginning with a dot (`.well-known`). You will want to either make the rule more specific or comment it out entirely.
 
 NOTE: If you come up with a regex that ignores the ACME verification directory but blocks everything else, please add it to this page.
