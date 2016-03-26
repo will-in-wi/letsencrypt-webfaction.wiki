@@ -1,4 +1,4 @@
-*Note: This is in progress. The maintainer of this utility is not very familiar with Django, so these instructions are a best guess.*
+*Note: This is in progress. The maintainer of this utility is not very familiar with Django, so these instructions are a best guess. If you understand Django and can help improve these docs, please open a ticket!*
 
 Django does not serve static files directly, so if you have image assets or such with Django, you will have set up a `STATIC_ROOT`.
 https://docs.djangoproject.com/en/1.9/howto/static-files/deployment/
