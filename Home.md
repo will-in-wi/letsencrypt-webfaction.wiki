@@ -8,9 +8,9 @@ Notes for specific setups:
 * [[Ruby on Rails]]
 * [[Wordpress]]
 * [[Django]] (Alpha quality guide, please contribute docs if you know Django)
+* [[Drupal]]
 
 Desired instructions (if you can contribute, please do!):
 
-* Drupal
 * Joomla
 * Node.js (or at least one of the frameworks)
