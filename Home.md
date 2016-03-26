@@ -7,3 +7,10 @@ Notes for specific setups:
 * [[HTML5 Bootstrap]]
 * [[Ruby on Rails]]
 * [[Django]]
+
+Desired instructions (if you can contribute, please do!):
+
+* Wordpress
+* Drupal
+* Joomla
+* Node.js (or at least one of the frameworks)
