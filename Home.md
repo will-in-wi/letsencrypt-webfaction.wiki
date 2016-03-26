@@ -6,3 +6,4 @@ Notes for specific setups:
 
 * [[HTML5 Bootstrap]]
 * [[Ruby on Rails]]
+* [[Django]]
