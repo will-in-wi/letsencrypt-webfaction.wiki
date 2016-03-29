@@ -24,4 +24,10 @@ export PATH="$HOME/opt/bin:$PATH"
 export TMPDIR="$HOME/tmp"
 ```
 
-Restart your shell (tmux/screen session or log out and back in). Then run `rbenv install 2.2.4`. Ruby 2.3.0 is too new to build on the older toolchain.
+Restart your shell (tmux/screen session or log out and back in). Then run:
+
+```bash
+RUBY_CONFIGURE_OPTS=--with-openssl-dir=~/opt rbenv install 2.2.4
+```
+
+Ruby 2.3.0 is too new to build on the older toolchain.
