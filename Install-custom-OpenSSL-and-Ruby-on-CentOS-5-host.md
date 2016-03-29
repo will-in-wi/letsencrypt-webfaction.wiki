@@ -1,5 +1,3 @@
-*Note: This tutorial is incomplete. I have not successfully made this work yet.*
-
 *Note: This tutorial assumes some basic knowledge of how to build apps from source. Proceed at your own risk.*
 
 Download OpenSSL from https://www.openssl.org/source/. Then build it and install it in `~/opt`.
@@ -31,7 +29,7 @@ export TMPDIR="$HOME/tmp"
 Restart your shell (tmux/screen session or log out and back in). Then run:
 
 ```bash
-RUBY_CONFIGURE_OPTS=--with-openssl-dir=~/opt rbenv install 2.2.4
+PKG_CONFIG_PATH="$HOME/opt/lib/pkgconfig/" RUBY_CONFIGURE_OPTS="--with-openssl --with-opt-dir=$HOME/opt --with-openssl-dir=$HOME/opt" rbenv install 2.2.4
 ```
 
 Ruby 2.3.0 is too new to build on the older toolchain.
