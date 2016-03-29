@@ -1,0 +1,27 @@
+Download OpenSSL from https://www.openssl.org/source/. Then build it and install it in `~/opt`.
+
+It is recommended that you run these commands inside a screen or tmux session in case your login crashes.
+
+```bash
+mkdir ~/build
+mkdir ~/opt
+cd ~/build
+wget https://www.openssl.org/source/openssl-1.0.2g.tar.gz
+tar -zxvf openssl-1.0.2g.tar.gz
+cd openssl-1.0.2g
+./config --prefix=~/opt --openssldir=~/opt/openssl
+make depend
+make
+make install
+```
+
+Add the following to your .bash_profile:
+
+```bash
+export LD_LIBRARY_PATH="$HOME/opt/lib/"
+export PATH="$HOME/opt/bin:$PATH"
+# For RBenv build.
+export TMPDIR="$HOME/tmp"
+```
+
+Restart your shell (tmux/screen session or log out and back in). Then run `rbenv install 2.2.4`. Ruby 2.3.0 is too new to build on the older toolchain.
