@@ -9,3 +9,9 @@ This probably means that Let's Encrypt cannot get to the validation file. The cl
 This probably means that for some reason Ruby is using an odd certificate authority file. You can usually override this by running `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt letsencrypt_webfaction [remainder of arguments]`.
 
 The underlying reason for this is unknown.
+
+## `json-jwt-1.5.2/lib/json/jwk/jwkizable.rb:69:in `<top (required)>': uninitialized constant OpenSSL::PKey::EC (NameError)`
+
+You are probably using a CentOS 5 box, which has an older version of OpenSSL and doesn't support the Elliptic Curve algorithm that json-jwt depends on.
+
+You can try to compile your own OpenSSL and then use it as the basis for setting up RBenv and compiling your own Ruby.
