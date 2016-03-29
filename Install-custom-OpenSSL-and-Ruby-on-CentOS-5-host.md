@@ -1,3 +1,5 @@
+*Note: This tutorial is incomplete. I have not successfully made this work yet.*
+
 *Note: This tutorial assumes some basic knowledge of how to build apps from source. Proceed at your own risk.*
 
 Download OpenSSL from https://www.openssl.org/source/. Then build it and install it in `~/opt`.
