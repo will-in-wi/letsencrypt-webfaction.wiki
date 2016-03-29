@@ -9,7 +9,7 @@ cd ~/build
 wget https://www.openssl.org/source/openssl-1.0.2g.tar.gz
 tar -zxvf openssl-1.0.2g.tar.gz
 cd openssl-1.0.2g
-./config --prefix=~/opt --openssldir=~/opt/openssl
+./config --prefix=~/opt --openssldir=~/opt/openssl shared enable-ec enable-ecdh enable-ecdsa
 make depend
 make
 make install
