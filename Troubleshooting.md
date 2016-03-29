@@ -10,7 +10,7 @@ This probably means that for some reason Ruby is using an odd certificate author
 
 The underlying reason for this is unknown.
 
-## `json-jwt-1.5.2/lib/json/jwk/jwkizable.rb:69:in `<top (required)>': uninitialized constant OpenSSL::PKey::EC (NameError)`
+## `json-jwt-1.5.2/lib/json/jwk/jwkizable.rb:69:in '<top (required)>': uninitialized constant OpenSSL::PKey::EC (NameError)`
 
 You are probably using a CentOS 5 box, which has an older version of OpenSSL and doesn't support the Elliptic Curve algorithm that json-jwt depends on.
 
