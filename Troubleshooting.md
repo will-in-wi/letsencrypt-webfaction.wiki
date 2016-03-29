@@ -16,4 +16,4 @@ You are probably using a CentOS 5 box, which has an older version of OpenSSL and
 
 You can try to compile your own OpenSSL and then use it as the basis for setting up RBenv and compiling your own Ruby.
 
-Here are [[instructions for setting this up]] on an older WebFaction box.
+Here are [the instructions for setting this up](https://github.com/will-in-wi/letsencrypt-webfaction/wiki/Install-custom-OpenSSL-and-Ruby-on-CentOS-5-host) on an older WebFaction box.
