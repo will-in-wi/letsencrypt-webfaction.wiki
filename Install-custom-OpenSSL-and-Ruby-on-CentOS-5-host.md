@@ -1,3 +1,5 @@
+*Note: This tutorial assumes some basic knowledge of how to build apps from source. Proceed at your own risk.*
+
 Download OpenSSL from https://www.openssl.org/source/. Then build it and install it in `~/opt`.
 
 It is recommended that you run these commands inside a screen or tmux session in case your login crashes.
