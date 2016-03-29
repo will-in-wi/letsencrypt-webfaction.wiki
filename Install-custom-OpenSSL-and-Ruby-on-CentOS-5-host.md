@@ -34,4 +34,13 @@ PKG_CONFIG_PATH="$HOME/opt/lib/pkgconfig/" RUBY_CONFIGURE_OPTS="--with-openssl -
 
 Ruby 2.3.0 is too new to build on the older toolchain.
 
+To test whether you have been successful, run:
+
+```bash
+rbenv local 2.2.4
+ruby -ropenssl -e "puts OpenSSL::PKey::EC"
+```
+
+It should respond with "OpenSSL::PKey::EC".
+
 Then proceed with the Readme using rbenv with Ruby 2.2.4.
