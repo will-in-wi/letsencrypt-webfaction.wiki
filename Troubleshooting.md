@@ -15,3 +15,5 @@ The underlying reason for this is unknown.
 You are probably using a CentOS 5 box, which has an older version of OpenSSL and doesn't support the Elliptic Curve algorithm that json-jwt depends on.
 
 You can try to compile your own OpenSSL and then use it as the basis for setting up RBenv and compiling your own Ruby.
+
+Here are [[instructions for setting this up]] on an older WebFaction box.
