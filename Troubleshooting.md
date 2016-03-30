@@ -8,7 +8,13 @@ This probably means that Let's Encrypt cannot get to the validation file. The cl
 
 This probably means that for some reason Ruby is using an odd certificate authority file. You can usually override this by running `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt letsencrypt_webfaction [remainder of arguments]`.
 
-The underlying reason for this is unknown.
+If this still doesn't work, try running:
+
+```bash
+cd ~
+wget http://curl.haxx.se/ca/cacert.pem
+SSL_CERT_FILE=~/cacert.pem letsencrypt_webfaction [remainder of arguments]
+```
 
 ## `json-jwt-1.5.2/lib/json/jwk/jwkizable.rb:69:in '<top (required)>': uninitialized constant OpenSSL::PKey::EC (NameError)`
 
