@@ -44,3 +44,11 @@ ruby -ropenssl -e "puts OpenSSL::PKey::EC"
 It should respond with "OpenSSL::PKey::EC".
 
 Then proceed with the Readme using rbenv with Ruby 2.2.4.
+
+The CentOS 5 boxes do not have a new enough certificate store, so you will need to do the following to successfully retrieve a certificate:
+
+```bash
+cd ~
+wget http://curl.haxx.se/ca/cacert.pem
+SSL_CERT_FILE=~/cacert.pem letsencrypt_webfaction [remainder of arguments]
+```
