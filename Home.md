@@ -9,6 +9,7 @@ Notes for specific setups:
 * [[Wordpress]]
 * [[Django]] (Alpha quality guide, please contribute docs if you know Django)
 * [[Drupal]]
+* [[Node/Ghost]]
 
 Desired instructions (if you can contribute, please do!):
 
