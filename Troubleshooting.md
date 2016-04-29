@@ -23,3 +23,18 @@ You are probably using a CentOS 5 box, which has an older version of OpenSSL and
 You can try to compile your own OpenSSL and then use it as the basis for setting up RBenv and compiling your own Ruby.
 
 Here are [the instructions for setting this up](https://github.com/will-in-wi/letsencrypt-webfaction/wiki/Install-custom-OpenSSL-and-Ruby-on-CentOS-5-host) on an older WebFaction box.
+
+## Sendmail authentication issues
+
+If you see something like:
+
+```
+sendmail: authentication failed (method CRAM-MD5)
+sendmail: server message: 535 5.7.0 Error: authentication failed: authentication failure
+sendmail: could not send mail (account default from dummy)
+sendmail: authentication failed (method CRAM-MD5)
+sendmail: server message: 535 5.7.0 Error: authentication failed: authentication failure
+sendmail: could not send mail (account default from dummy)
+```
+
+Run `echo "Subject: Test Email" | sendmail youremail@example.com` on your server, substituting your email address for the example. If this doesn't work, open a ticket with Webfaction support to get this much working, then try Letsencrypt Webfaction again.
