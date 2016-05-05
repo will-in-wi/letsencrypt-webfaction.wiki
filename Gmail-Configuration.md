@@ -1,4 +1,4 @@
-Coming Soon!!! https://github.com/will-in-wi/letsencrypt-webfaction/issues/15
+*New in release v1.1.0*
 
 Using the example in the readme, you can get Gmail working, with a couple of caveats:
 
