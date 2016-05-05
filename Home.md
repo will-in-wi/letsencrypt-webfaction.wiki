@@ -2,6 +2,8 @@ Welcome to the letsencrypt-webfaction wiki!
 
 [[Troubleshooting]]
 
+[[Gmail Configuration]]
+
 Notes for specific setups:
 
 * [[HTML5 Bootstrap]]
