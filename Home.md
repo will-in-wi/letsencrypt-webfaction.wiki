@@ -7,7 +7,7 @@ Welcome to the letsencrypt-webfaction wiki!
 
 ## [[Troubleshooting]]
 
-Notes for specific setups:
+## Notes for specific setups
 
 * [[HTML5 Bootstrap]]
 * [[Ruby on Rails]]
@@ -20,4 +20,3 @@ Notes for specific setups:
 Desired instructions (if you can contribute, please do!):
 
 * Joomla
-* Node.js (or at least one of the frameworks)
