@@ -1,5 +1,7 @@
 Welcome to the letsencrypt-webfaction wiki!
 
+If you are running into trouble, it might help to use [this beginners guide from @npdoty](http://bcc.npdoty.name/directions-to-migrate-your-WebFaction-site-to-HTTPS). This is not guaranteed to be kept up to date, but it may help. Thanks @npdoty!
+
 [[Troubleshooting]]
 
 [[Gmail Configuration]]
