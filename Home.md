@@ -13,7 +13,7 @@ Welcome to the letsencrypt-webfaction wiki!
 * [[HTML5 Bootstrap]]
 * [[Ruby on Rails]]
 * [[Wordpress]]
-* [[Django]] (Alpha quality guide, please contribute docs if you know Django)
+* [[Django]]
 * [[Drupal]]
 * [[Node/Ghost]]
 * [[Gmail Configuration]]
