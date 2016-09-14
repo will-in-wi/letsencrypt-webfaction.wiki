@@ -17,6 +17,7 @@ Welcome to the letsencrypt-webfaction wiki!
 * [[Drupal]]
 * [[Node/Ghost]]
 * [[Gmail Configuration]]
+* [[Owncloud <=8]]
 
 Desired instructions (if you can contribute, please do!):
 
