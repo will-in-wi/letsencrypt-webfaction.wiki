@@ -1,4 +1,4 @@
-*Thanks to @ElectricFeet for contributing this guide!*
+*Thanks to @ElectricFeet for contributing this guide! Note that this was originally written for the 1.x version of this utility. The 2.x version now uses the WebFaction API to create the certificate and no longer sends emails. This guide is only partially converted.*
 
 This is a step-by-step guide for:
 
@@ -109,7 +109,7 @@ Let's Encrypt has a limit on how many times you can get things wrong (per week) 
 
 1. Enter the following command in your SSH session (if your session has timed out or become unresponsive, you may need to open another Terminal window (with cmd-n) and login again):
 
-		letsencrypt_webfaction --account_email you@youremail.com --domains yourdomain.com,www.yourdomain.com --public ~/webapps/yourappsfolder/ --endpoint https://acme-staging.api.letsencrypt.org/ --support_email you@youremail.com
+		letsencrypt_webfaction --letsencrypt_account_email you@youremail.com --domains yourdomain.com,www.yourdomain.com --public ~/webapps/yourappsfolder/ --endpoint https://acme-staging.api.letsencrypt.org/ --username yourusername --password yourpassword
 
 	substituting:
 
@@ -119,15 +119,17 @@ Let's Encrypt has a limit on how many times you can get things wrong (per week) 
 
 	- `yourappsfolder` with either something like `yourapp` or something like `yourapp/wordpress`, depending on your setup.
 
-2. Go check your email! At this point (or shortly after), you should receive 2 emails. The first is a request to WebFaction Support asking them to install your certificates. In this test scenario, the email has been sent to you instead. The second is a confirmation that everything went OK.
+        - `yourusername` with your Webfaction username.
 
-3. Switch to your SFTP session and look for a folder called `le_certs`, which should have been created in your home folder (you may need to refresh the folder listing in your FTP client to see the changes). The `le_certs` folder should contain a folder called `yourdomain.com`, which in turn contains another folder called `[timestamp]` (where `[timestamp]` is something like "20160710180204"). This last folder contains your certificates (they are not real ones in this test scenario).
+        - `yourpassword` with your Webfaction password.
+
+2. Go check the SSL Certificates section of your WebFaction control panel. You should see a new certificate created there.
 
 	If things didn't work, check carefully that you correctly assigned the folders and emails in the command above. Read the section [Before you start](#before), above, to make sure that you have correctly interpreted the things you need to substitute. As long as you are using the test environment, you should be able to re-try to get things right.
 
 	Check out the [Troubleshooting section of the LetsEncrypt WebFaction wiki](https://github.com/will-in-wi/letsencrypt-webfaction/wiki/Troubleshooting) if you need help.
 
-4. Once you have confirmed that your test-run worked fine, remove the dummy certificate folder that the test scenario created. To do this, in your SFTP session, delete the folder `[timestamp]/` under the folder `le_certs/yourdomain.com`. (You could leave it there, but it will cause more work for the WebFaction Support staff (and you) to figure out which is your real certificate later)
+4. Once you have confirmed that your test-run worked fine, remove the dummy certificate that the test scenario created. To do this, in the admin interface, select the certificate and click delete.
 
 ## Set up a secure WebFaction website
 
