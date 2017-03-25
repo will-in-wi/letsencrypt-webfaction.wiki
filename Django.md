@@ -7,7 +7,7 @@
     RewriteEngine on
     RewriteRule !^.well-known($|/) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     ```
-This will redirect http traffic to https as per [the WebFaction documentation](https://docs.webfaction.com/software/static.html#static-redirecting-from-http-to-https) and [this StackOverflow post](http://stackoverflow.com/a/3414030).
+    This will redirect http traffic to https as per [the WebFaction documentation](https://docs.webfaction.com/software/static.html#static-redirecting-from-http-to-https) and [this StackOverflow post](http://stackoverflow.com/a/3414030).
 3. In the WebFaction control panel, change your domain and subdomains to HTTPS.
 4. In the WebFaction control panel, create a new website for the new static application you created in step #1.
     * Normal website (http)
