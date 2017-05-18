@@ -14,4 +14,6 @@
     * Domains - Add your domain and every subdomain that you would like redirected from http to https.
     * Contents - Add the new application you created in step #1.
 5. Use the command with the static app root dir (```--public ~/webapps/example_com_redirect_to_https```)
-4. After that an email should be sent to support to install the certificate for the specified domain (and subdomains).
+6. After that an email should be sent to support to install the certificate for the specified domain (and subdomains).
+7. Go to your webfaction console and under Domains/Websites verify the SSL cert has been added on the SSL panel
+8. Associate this with the SSL application you created above
