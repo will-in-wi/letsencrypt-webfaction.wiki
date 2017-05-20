@@ -17,3 +17,7 @@
 6. After that an email should be sent to support to install the certificate for the specified domain (and subdomains).
 7. Go to your webfaction console and under Domains/Websites verify the SSL cert has been added on the SSL panel
 8. Associate this with the SSL application you created above
+
+## Alternatives
+
+Alias your apache config to point at a different folder: https://github.com/will-in-wi/letsencrypt-webfaction/issues/85
