@@ -172,7 +172,7 @@ Now that you've installed *LetsEncrypt WebFaction*, tested getting certificates,
 
 1. Enter the following command in your SSH session (if your session has timed out or become unresponsive, you may need to open another Terminal window (with cmd-n) and login again):
 
-		letsencrypt_webfaction --account_email you@youremail.com --domains yourdomain.com,www.yourdomain.com --public ~/webapps/yourappsfolder/
+		letsencrypt_webfaction --letsencrypt_account_email you@youremail.com --domains yourdomain.com,www.yourdomain.com --public ~/webapps/yourappsfolder/
 
 	substituting:
 
