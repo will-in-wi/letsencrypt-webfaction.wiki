@@ -132,7 +132,7 @@ In order to work, *LetsEncrypt WebFaction* needs to know where to find the files
 
 Now that you've installed *LetsEncrypt WebFaction* and you've set up its environment, you need to check that everything works before you can request your real-life certificate.
 
-Let's Encrypt has a limit on how many times you can get things wrong (per week) on their real certificate server, so it's best to try everything out first on their test server (with a different "end point"), which doesn't have the same limits (nor does it issue real certificates).
+Let's Encrypt has [limits](https://letsencrypt.org/docs/rate-limits/) on how many times you can get things wrong (per week) on their real certificate server, so it's best to try everything out first on their test server (with a different "end point"), which doesn't have the same limits (nor does it issue real certificates).
 
 ### Create a configuration file for testing
 
