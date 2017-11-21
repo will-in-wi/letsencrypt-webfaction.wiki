@@ -502,7 +502,7 @@ So to set up your Cron tasks, you need to edit your crontab as follows:
 
 	If this is not the first time that you are modifying your crontab, then you will see your previous Cron tasks in the editor. Make sure you leave them intact, adding the new Cron tasks below them.
 
-9. Press `ctrl-x`/`control-x` (note: not `cmd-x`) and answer `y` to save the changes. Press `Enter` again to fully exit.
+9. Press `ctrl-x`/`control-x` (note: not `cmd-x`), answer `y`, and press `Enter` to save the changes and fully exit the editor.
 
 10. Type `crontab -l` and press `Enter` to check that the Cron tasks are as they should be, with the mailing information at the top and each command on its own line with its scheduling time-and-date fields at the beginning of each line.
 
