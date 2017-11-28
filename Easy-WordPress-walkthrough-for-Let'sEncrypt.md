@@ -14,7 +14,7 @@ This is a step-by-step guide for:
 
 This guide is written with (relative) newbies in mind. If you managed to set up a WordPress website with WebFaction, you should be able to complete these steps.
 
-## <a name="before"></a>Before you start
+## 0. <a name="before"></a>Before you start
 
 ***IMPORTANT:*** Read the [LetsEncrypt WebFaction readme](https://github.com/will-in-wi/letsencrypt-webfaction/blob/master/README.md) before starting these steps. Don't worry if you don't understand it all; it will become clearer as you go through these steps.
 
@@ -53,9 +53,9 @@ You will need to know, or have, the following:
 - **(Optional) An FTP client that supports Secure FTP**. Alternatively, you can skip using Secure FTP if you are comfortable navigating and manipulating/editing files through an SSH session to your server. (See the WebFaction guide on [connecting with FTP](https://docs.webfaction.com/user-guide/access.html#connecting-with-ftp) for more information.)
 
 
-## Install *LetsEncrypt WebFaction*
+## 1. Install *LetsEncrypt WebFaction*
 
-***IMPORTANT:*** You only need to follow the steps in this section **once** per WebFaction account. If you have previously installed *LetsEncrypt WebFaction* for this WebFaction user, then you don't need to do it again. However, it's always a good idea to upgrade to the latest version of *LetsEncrypt WebFaction* before using it. See the [readme on how to upgrade](https://github.com/will-in-wi/letsencrypt-webfaction/blob/master/README.md#upgrading) &mdash; the command to upgrade is the same as the command to install.
+***IMPORTANT:*** You only need to follow the steps in this installation section **once** per WebFaction account. If you have previously installed *LetsEncrypt WebFaction* for this WebFaction user, then you don't need to do it again. However, it's always a good idea to upgrade to the latest version of *LetsEncrypt WebFaction* before using it. See the [readme on how to upgrade](https://github.com/will-in-wi/letsencrypt-webfaction/blob/master/README.md#upgrading) &mdash; the command to upgrade is the same as the command to install.
 
 ### Login to your WebFaction server using SSH
 (See the [WebFaction guide on SSH](https://docs.webfaction.com/user-guide/access.html#ssh) if you have problems using SSH.)
@@ -128,7 +128,7 @@ In order to work, *LetsEncrypt WebFaction* needs to know where to find the files
 
 *LetsEncrypt WebFaction* is now ready to use.
 
-## Test getting a certificate
+## 2. Test getting a certificate
 
 Now that you've installed *LetsEncrypt WebFaction* and you've set up its environment, you need to check that everything works before you can request your real-life certificate.
 
@@ -195,7 +195,7 @@ Creating configuration files saves time and makes things easier to understand. I
 6. Once you have confirmed that your test-run worked fine, you can delete the "TestCert" certificate that you just created. To do this, select the "SSL certificates" tab under "DOMAINS/WEBSITES", select the "TestCert" certificate and click "Delete" (you can always delete certificates as long as they haven't been linked to websites).
 
 
-## <a name="real"></a>Get a real certificate
+## 3. <a name="real"></a>Get a real certificate
 
 If everything went OK, you can now get a real certificate.
 
@@ -245,7 +245,7 @@ If everything went OK, you can now get a real certificate.
 
 	Once you have confirmed that your new (real) certificate covers the sites you intended, you can delete the `LetsEncryptComboConfig.yml` and `LetsEncryptComboTestConfig.yml` files on your desktop &mdash; but not on the server, where they should remain, as they will be used in the renewal process and any future tests.
 
-## Secure your sites
+## 4. Secure your sites
 
 You now have a real certificate, but it has not yet been linked to your sites in the WebFaction control panel. There are still have a few more steps to make you sites secure.
 
@@ -301,7 +301,7 @@ While running a find/replace will solve the majority of the problems, you may fi
 - Any custom PHP code is modified to point to https.
 
 
-## Redirect ALL traffic to your secure sites
+## 5. Redirect ALL traffic to your secure sites
 
 This section shows you how to redirect all URLs for your `yourdomain1` domain to the single URL `https://yourdomain1.com`.
 
@@ -440,7 +440,7 @@ Test that the redirection works by making sure that:
 
 If you temporarily added a 302 response while testing (by using* `[R=302,L]` instead of `[R=301,L]`), change it to 301 once you have confirmed that everything works, to indicate a permanent move. You can also now delete the (http) websites `yoursite1` and `yoursite2` (checking first that they have no domains associated with them at this point).
 
-##  <a name="cron"></a>Set up a recurring renewal task
+##  6. <a name="cron"></a>Set up a recurring renewal task
 
 Let's Encrypt certificates expire after 90 days, so you will need to renew yours before then. 
 
