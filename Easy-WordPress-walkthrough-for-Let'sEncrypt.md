@@ -1,3 +1,5 @@
+**_This applies to v2 and no longer works with v3_**
+
 *Thanks to @ElectricFeet for contributing this guide!*
 
 *This guide has been updated for version 2.1 of this utility. Version 2.1 uses the WebFaction API to create certificates; no longer sends emails to WebFaction Support; and allows you to generate one certificate for several domain/app combinations (which is probably the simplest, yet most comprehensive, use-case).*
