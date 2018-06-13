@@ -1,7 +1,12 @@
+Certificate authentication
+==========================
+
 If you have set up your Django application to run at the root of the domain (e.g., Django serves up the pages at http://example.com), then you'll likely have trouble validating your certificate request. To get around this, go to your webfaction control panel, select "domains/websites" from the first level of tabs, then select "websites" from the second level of tabs. In the contents section, select "add an application". Choose the "create a new application" option. You can name it whatever you want (e.g., I call mine "letsencrypt"). App category should be "static". App type should be "Static/CGI/PHP-7.1" (the "no .htaccess" option may also work as well). For the URL, set it to .well-known.
 
 Configure the `letsencrypt_webfaction.toml` file to save the authentication key to `~/webapps/letsencrypt` (replace `letsencrypt` with whatever you called your application). Because `letsencrypt_webfaction` will save the authentication key to `~/webapps/letsencrypt/.well-known/acme-challenge`, Webfaction will serve it up as `http://example.com/.well-known/.well-known/acme-challenge/certificate_key`. We need to make sure it can also be served up as `http://example.com/.well-known/acme-challenge/certificate_key`. To do this, create a symbolic link `ln -s  ~/webapps/letsencrypt/.well-known/acme-challenge ~/webapps/letsencrypt/acme-challenge`. 
 
+HTTPS redirects
+===============
 
 *In the below instructions, replace ```example_com``` with the domain in question.*
 
