@@ -2,18 +2,18 @@ If you run into an error, check the following list of errors and remedies first:
 
 ## `Failed to verify statuses in 10 seconds.`
 
-This probably means that Let's Encrypt cannot get to the validation file. The client is creating a folder called .well-known in the directory specified by `--public` with a series of subdirectories and a file. The file should be accessible on each domain you are trying to create (redirects appear to be allowed). For example, if the file on disk is `/home/myuser/webapps/myapp/htdocs/.well-known/1234/1234`, and the domain you are verifying is `test.example.com`, then `http://test.example.com/.well-known/1234/1234` should be accessible from the internet. In this example, you would have passed `--public /home/myuser/webapps/myapp/htdocs/` to the client.
+This probably means that Let's Encrypt cannot get to the validation file. The client is creating a folder called .well-known in the directory specified by `public` with a series of subdirectories and a file. The file should be accessible on each domain you are trying to create (redirects appear to be allowed). For example, if the file on disk is `/home/myuser/webapps/myapp/htdocs/.well-known/1234/1234`, and the domain you are verifying is `test.example.com`, then `http://test.example.com/.well-known/1234/1234` should be accessible from the internet. In this example, you would have added `public = "/home/myuser/webapps/myapp/htdocs/"` to the config.
 
 ## `SSL_connect returned=1 errno=0 state=error: certificate verify failed (Faraday::SSLError)`
 
-This probably means that for some reason Ruby is using an odd certificate authority file. You can usually override this by running `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt letsencrypt_webfaction [remainder of arguments]`.
+This probably means that for some reason Ruby is using an odd certificate authority file. You can usually override this by running `SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt letsencrypt_webfaction run`.
 
 If this still doesn't work, try running:
 
 ```bash
 cd ~
 wget http://curl.haxx.se/ca/cacert.pem
-SSL_CERT_FILE=~/cacert.pem letsencrypt_webfaction [remainder of arguments]
+SSL_CERT_FILE=~/cacert.pem letsencrypt_webfaction run
 ```
 
 ## `json-jwt-1.5.2/lib/json/jwk/jwkizable.rb:69:in '<top (required)>': uninitialized constant OpenSSL::PKey::EC (NameError)`
