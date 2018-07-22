@@ -1,9 +1,37 @@
-Certificate authentication
+Certificate Authentication
 ==========================
 
-If you have set up your Django application to run at the root of the domain (e.g., Django serves up the pages at http://example.com), then you'll likely have trouble validating your certificate request. To get around this, go to your webfaction control panel, select "domains/websites" from the first level of tabs, then select "websites" from the second level of tabs. In the contents section, select "add an application". Choose the "create a new application" option. You can name it whatever you want (e.g., I call mine "letsencrypt"). App category should be "static". App type should be "Static/CGI/PHP-7.1" (the "no .htaccess" option may also work as well). For the URL, set it to .well-known.
+If you have set up your Django application to run at the root of the domain 
+(e.g., Django serves up the pages at http://example.com), then you'll likely 
+have trouble validating your certificate request. Considering your website 
+serves the app "example_com" at the root, we will do the following:
 
-Configure the `letsencrypt_webfaction.toml` file to save the authentication key to `~/webapps/letsencrypt` (replace `letsencrypt` with whatever you called your application). Because `letsencrypt_webfaction` will save the authentication key to `~/webapps/letsencrypt/.well-known/acme-challenge`, Webfaction will serve it up as `http://example.com/.well-known/.well-known/acme-challenge/certificate_key`. We need to make sure it can also be served up as `http://example.com/.well-known/acme-challenge/certificate_key`. To do this, create a symbolic link `ln -s  ~/webapps/letsencrypt/.well-known/acme-challenge ~/webapps/letsencrypt/acme-challenge`. 
+## Create the Control Panel Entry
+
+1. Go into your webfaction control panel -> domains/websites -> websites 
+2. Click on your existing django website
+3. Click "Add an application" and Choose "Create a new application"
+4. Name it something like "example_com_letsencrypt". (We're simply appending 
+  "_letsencrypt" to help identify which app this goes to.
+5. Choose app category "static" and app type should be "Static/cgi/php-7.2" (the 
+  no .htaccess option will likely work as well)
+6. Set the url to ".well-known"
+7. Click Save
+
+## Configure LetsEncrypt WebFaction
+
+1. ssh into your webfaction server
+2. Open `~/letsencrypt_webfaction.toml` for editing (assuming here you've already
+  done the install steps of letsencrypt_webfaction. If not do those now.)
+3. Add a new certificate entry and specify the authentication key to be saved 
+  to `~/webapps/example_com_letsencrypt` (our new app directory)
+4. Run `letsencrypt_webfaction run`. It may complain that it can't access 
+  the file in the new app we created. Thats ok, next step explains and fixes it.
+5. Webfaction will serve it up as `http://example.com/.well-known/.well-known/acme-challenge/certificate_key`. 
+  We need to make sure it can also be served up as `http://example.com/.well-known/acme-challenge/certificate_key`.
+  To do this we can create a symbolic link by running the following command:
+  `ln -s ~/webapps/example_com_letsencrypt/.well-known/acme-challenge ~/webapps/example_com_letsencrypt/acme-challenge`
+6. You can run `letsencrypt_webfaction run` again if you like to verify it is setup correctly. You should now get a better response. 
 
 HTTPS redirects
 ===============
